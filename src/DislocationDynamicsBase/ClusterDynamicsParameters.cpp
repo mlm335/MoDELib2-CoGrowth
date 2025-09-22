@@ -21,6 +21,7 @@ namespace model
 
     template<int dim>
     ClusterDynamicsParameters<dim>::ClusterDynamicsParameters(const DislocationDynamicsBase<dim>& ddBase) :
+    /* init */ lumpingFactor(ddBase.simulationParameters.useClusterDynamics? TextFileParser(ddBase.poly.materialFile).readScalar<double>("lumpingFactor",true) : 1.0),
     /* init */ kB(ddBase.poly.kB),
     /* init */ T(ddBase.poly.T),
     /* init */ omega(ddBase.poly.Omega),
@@ -39,11 +40,12 @@ namespace model
     /* init */ msSurvivingEfficiency(G0>0.0 ? TextFileParser(ddBase.poly.materialFile).readScalar<double>("mobileSpeciesSurvivingEfficiency",true) : 1.0),
     /* init */ G(G0*msSurvivingEfficiency*msCascadeFractions),
     /* init */ otherSinks(ddBase.simulationParameters.useClusterDynamics? (TextFileParser(ddBase.poly.materialFile).readMatrix<double,1,mSize>("otherSinks_SI",true)*ddBase.poly.b_SI*ddBase.poly.b_SI).eval() : Eigen::Array<double,1,mSize>::Zero()),
+    /* init */ elasticBias(ddBase.simulationParameters.useClusterDynamics? (TextFileParser(ddBase.poly.materialFile).readMatrix<double,2,mSize>("elasticBias",true)).eval() : Eigen::Array<double,2,mSize>::Zero()),
     //    /* init */ dislocationSinks(TextFileParser(ddBase.poly.materialFile).readMatrix<double,1,iSize/2>("dislocationSinks_SI",true)*ddBase.poly.b_SI*ddBase.poly.b_SI),
     //    /* init */ initloopSinks(getInitLoopSinks(TextFileParser(ddBase.poly.materialFile).readMatrix<double,1,iSize>("initloopSinks_SI",true),ddBase.poly.b_SI)),
-    /* init */ reactionMap((ddBase.simulationParameters.useClusterDynamics && mSize>1) ? getMap(TextFileParser(ddBase.poly.materialFile).readMatrix<double,mSize*(mSize+1)/2,3>("reactionPrefactorMap",true)) : std::map<std::pair<int,int>,double>()),
     /* init */ R1(mSize>1 ? getR1() : Eigen::Matrix<double,mSize,mSize>::Zero()),
     /* init */ R1cd(iSize>0 ? msVector.abs().matrix().asDiagonal()*R1*(1.0/msVector.abs()).matrix().asDiagonal() : Eigen::Matrix<double,mSize,mSize>::Zero().eval()),
+    /* init */ reactionMap((ddBase.simulationParameters.useClusterDynamics && mSize>1) ? getMap(TextFileParser(ddBase.poly.materialFile).readMatrix<double,mSize*(mSize+1)/2,3>("reactionPrefactorMap",true)) : std::map<std::pair<int,int>,double>()),
     /* init */ R2(mSize>1 ? getR2() : std::vector<Eigen::Matrix<double,mSize,mSize>>(2,Eigen::Matrix<double,mSize,mSize>::Zero())),
     /* IMMOBILE SPECIES */
     /* init */ immobileSpeciesVector((ddBase.simulationParameters.useClusterDynamics && iSize>0) ? TextFileParser(ddBase.poly.materialFile).readMatrix<int>("immobileSpeciesVector",1,iSize/2,true).array().template cast<double>() : Eigen::Array<double,1,iSize/2>::Zero().eval()),
@@ -131,6 +133,7 @@ namespace model
     template<int dim>
     Eigen::Matrix<double,ClusterDynamicsParameters<dim>::mSize,ClusterDynamicsParameters<dim>::mSize> ClusterDynamicsParameters<dim>::getR1() const
     {
+        
         int vIndex, iIndex;
         for(int k=0;k<mSize;k++)
         {
@@ -166,7 +169,7 @@ namespace model
                 rn(k)=pow(fabs(msVector(k)*this->omega/this->b/M_PI),1.0/2.0);
             }
         }
-                
+        
         Eigen::Array<double,1,mSize> alpha(Eigen::Array<double,1,mSize>::Zero());
         if(vIndex>0)
         { // Dissociation rate for v-clusters [Christien and Barbu 2005 JNM 346]
@@ -179,7 +182,6 @@ namespace model
                 }
             }
         }
-                
         if(mSize-1-iIndex>1)
         { // Dissociation rate for i-clusters
             for(int k=iIndex+1;k<mSize;k++)
@@ -212,7 +214,6 @@ namespace model
             }
             
         }
-        
         return tempR1;
     }
 
@@ -346,7 +347,6 @@ namespace model
                 std::cout<<greenColor<<"  Diffusion coefficient for "<<k<<":\n"<<Dglobal<<std::endl;
             }
         }
-        
         return temp;
     }
 
@@ -436,6 +436,10 @@ namespace model
         if(bxtNorm2>FLT_EPSILON)
         {
             const double fc(fPK.dot(bxt));
+//            std::cout << "Stress: " << stress.trace() <<std::endl;
+//            std::cout << "Concnetration: "<< equilibriumMobileConcentration(stress.trace()) <<std::endl;
+//            std::cout << "Peach Koehler: " << fc << std::endl;
+//            std::cout << "Exponential Term: "<< exp(-(msVector*omega*fc)/(kB*T*(bxtNorm2+0.05*b.squaredNorm()))) <<std::endl;
             return equilibriumMobileConcentration(stress.trace())*exp(-(msVector*omega*fc)/(kB*T*(bxtNorm2+0.05*b.squaredNorm())));
         }
         else

@@ -1,7 +1,8 @@
-/* This file is part of MoDELib, the Mechanics Of Defects Evolution Library.
+/* This file is part of MODEL, the Mechanics Of Defect Evolution Library.
  *
+ * Copyright (C) 2011 by Giacomo Po <gpo@ucla.edu>.
  *
- * MoDELib is distributed without any warranty under the 
+ * model is distributed without any warranty under the 
  * GNU General Public License (GPL) v2 <http://www.gnu.org/licenses/>.
  */
 
@@ -33,19 +34,22 @@ namespace model
 //         long int periodicLoopID;          // sID
 //            VectorDim periodicShift;
          std::tuple<double,double,double,double> loopLength;
-        
+        double slippedArea;
+
         /**********************************************************************/
         template<typename DislocationLoopType>
         DislocationLoopIO(const DislocationLoopType& dL) :
         /* init */ sID(dL.sID)
         /* init */,B(dL.flow().cartesian())
         /* init */,N(dL.glidePlane? (dL.slippedArea()>FLT_EPSILON? dL.rightHandedUnitNormal() : dL.glidePlane->unitNormal) : VectorDim::Zero())
+        // /* init */,N(dL.rightHandedUnitNormal())
         /* init */,P(dL.glidePlane? dL.glidePlane->P : (*dL.loopLinks().begin())->source->get_P() )
         /* init */,grainID(dL.grain.grainID)
         /* init */,loopType(dL.loopType)
 //        /* init */,periodicLoopID(dL.periodicLoop? dL.periodicLoop->sID : -1)
 //        /* init */,periodicShift(dL.periodicShift)
         /* init */,loopLength(dL.network().outputLoopLength? dL.loopLength() : std::make_tuple(0.0,0.0,0.0,0.0))
+        /* init */,slippedArea(dL.slippedArea())
         {
             
         }
@@ -69,6 +73,7 @@ namespace model
 //        /* init */,periodicLoopID(periodicLoopID_in)
 //        /* init */,periodicShift(periodicShift_in)
         /* init */,loopLength(std::make_tuple(0.0,0.0,0.0,0.0))
+        /* init */,slippedArea(0.0)
         {
             
         }
@@ -84,6 +89,7 @@ namespace model
 //        /* init */,periodicLoopID(-1)
 //        /* init */,periodicShift(VectorDim::Zero())
         /* init */,loopLength(std::make_tuple(0.0,0.0,0.0,0.0))
+        /* init */,slippedArea(0.0)
         {
             
         }
@@ -99,6 +105,7 @@ namespace model
 //        /* init */,periodicLoopID(-1)
 //        /* init */,periodicShift(VectorDim::Zero())
         /* init */,loopLength(std::make_tuple(0.0,0.0,0.0,0.0))
+        /* init */,slippedArea(0.0)
         {
             ss>>sID;
             for(int d=0;d<dim;++d)
@@ -123,6 +130,7 @@ namespace model
             double l1,l2,l3,A;
             ss>>l1>>l2>>l3>>A;
             loopLength=std::make_tuple(l1,l2,l3,A);
+            ss>>slippedArea;
         }
         
         /**********************************************************************/
@@ -137,7 +145,8 @@ namespace model
             /**/<< ds.loopType<<"\t"
 //            /**/<< ds.periodicLoopID<<"\t"
 //            /**/<< ds.periodicShift.transpose()<<"\t"
-            /**/<< std::get<0>(ds.loopLength)<<"\t"<< std::get<1>(ds.loopLength)<<"\t"<< std::get<2>(ds.loopLength)<<"\t"<< std::get<3>(ds.loopLength);
+            /**/<< std::get<0>(ds.loopLength)<<"\t"<< std::get<1>(ds.loopLength)<<"\t"<< std::get<2>(ds.loopLength)<<"\t"<< std::get<3>(ds.loopLength) <<"\t"
+            /**/<< ds.slippedArea;
             return os;
         }
         

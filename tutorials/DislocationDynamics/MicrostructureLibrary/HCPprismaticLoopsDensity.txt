@@ -1,0 +1,20 @@
+type=HCPPrismaticLoop;
+style=Density;
+targetIHCPLoopDensity=2e20;
+fractionBasalVacancy=0;
+fractionPrismaticInterstitial=0.5;
+fractionPrismaticVacancy=0.5; # if these = 1, there will be no intersitial <c> loops
+
+PrismaticInterstitialLoopSizeMean=2000; # [-] Mean number of atoms in interstitial <a> loops pi*r^2*b = n*V
+PrismaticInterstitialLoopSizeStd=0; # [-] Std for interstitial <a> loops
+
+PrismaticVacancyLoopSizeMean=2000; # [-] Mean number of atoms in vacancy <a> loops
+PrismaticVacancyLoopSizeStd=0; # [-] Std for vacancy <a> loops
+
+BasalVacancyLoopSizeMean=0; # [-] Mean number of atoms in vacancy <c> loops
+BasalVacancyLoopSizeStd=0; # [-] Std for vacancy <c> loops
+
+BasalInterstitialLoopSizeMean=0; # [-] Mean number of atoms in vacancy <c> loops
+BasalInterstitialLoopSizeStd=0; # [-] Std for vacancy <c> loops
+
+IHCPLoopsNumberOfSides=16; # number of nodes used to discretize circular loops (only used for sessile configurations)

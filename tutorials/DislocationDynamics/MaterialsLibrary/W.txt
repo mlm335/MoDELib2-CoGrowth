@@ -1,7 +1,7 @@
 materialName=W;
 crystalStructure=BCC;
 atomsPerUnitCell=1;
-enabledSlipSystems=full<111>{110} full<100>{110}; # types of slip systems enabled e.g. enabledSlipSystems=full<111>{110} and/or full<100>{110};
+enabledSlipSystems=full; # types of slip systems enabled e.g. enabledSlipSystems=full Shockley Kear;
 b_SI=0.2722e-9;	# [m] 		Burgers vector magnitude 
 mu0_SI=161.0e9;	# [Pa] 		temperature-independent shear modulus coeff in mu=mu0+mu1*T
 mu1_SI=0.0;		# [Pa/K] 	temperature-dependent shear modulus coeff in mu=mu0+mu1*T
@@ -10,7 +10,7 @@ rho_SI=19250.0;	# [kg/m^3]	mass density
 Tm=3695.0;		# [K]		melting temperature
 
 # Mobility parameters (G.Po et al. A phenomenological dislocation mobility law for bcc metals. Acta Mater 119, 2016)
-dislocationMobilityType=default; # default or FCC,BCC,HEXbasal,HEXprismatic,HEXpyramidal 
+dislocationMobilityType=/Users/matthewmaron/Documents/MoDELib2-new/MoDELib2/python/DDMobilityPy; # default or FCC,BCC,HEXbasal,HEXprismatic,HEXpyramidal
 B0e_SI=4.26e-04;	# [Pa*s]	temperature-independent drag coefficient for edge  dislocations
 B1e_SI=0.87e-06;	# [Pa*s/K]	temperature-dependent drag coefficient for edge  dislocations
 B0s_SI=9.8e-4;		# [Pa*s]	temperature-independent drag coefficient for screw  dislocations

@@ -1,0 +1,12 @@
+materialFile=../../../MaterialsLibrary/Zr-BMD19.txt;
+absoluteTemperature=625; # [K] simulation temperature
+meshFile=../../../MeshLibrary/unitCube_15K.msh;
+C2G1 =
+1 0 0
+0 1 0
+0 0 1
+F=3093 0 0
+0 3093 0
+0 0 3093; 
+X0=0.0 0.0 0.0; # mesh shift. Mesh nodes X are mapped to x=F*(X-X0)
+periodicFaceIDs=; # IDs of faces labelled as periodic

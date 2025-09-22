@@ -43,6 +43,7 @@ namespace model
                 remeshByExpansion();
                 contract0chordSegments();
                 remove0AreaLoopAcrossBnd();
+                removeSmallAreaLoop();
 //                contractBoundaryNodes(); //Added by Yash
             }
         }
@@ -567,6 +568,26 @@ namespace model
         }
         std::cout << "(" << nRemoved << " Loops Removed)" << std::flush;
         std::cout<<magentaColor<<" ["<<(std::chrono::duration<double>(std::chrono::system_clock::now()-t0)).count()<<" sec]"<<defaultColor<<std::endl;
+    }
+
+        /**************************************************************************/
+    template <typename DislocationNetworkType>
+    void DislocationNetworkRemesh<DislocationNetworkType>::removeSmallAreaLoop()
+    {
+        std::cout<<" Removing loops with small areas" << std::flush;
+        std::deque<size_t> loopIDs;
+        for(const auto& loop : DN.loops())
+        {
+            if(loop.second.lock()->slippedArea()<25*M_PI)
+            {
+                loopIDs.push_back(loop.second.lock()->sID);
+            }
+        }
+        for(const auto& loopID : loopIDs)
+        {
+            DN.deleteLoop(loopID);
+        }  
+        std::cout<<"("<<loopIDs.size()<<" removed)"<<std::endl;
     }
     
 //    /**************************************************************************/

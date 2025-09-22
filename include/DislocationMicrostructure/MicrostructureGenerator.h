@@ -60,6 +60,10 @@
 #include <SphericalInclusionDensitySpecification.h>
 #include <SphericalInclusionIndividualSpecification.h>
 #include <PlanarLoopIndividualSpecification.h>
+#include <HCPPrismaticLoopIndividualSpecification.h>
+#include <HCPPrismaticLoopDensitySpecification.h>
+#include <aLoopIndividualSpecification.h>
+#include <aLoopDensitySpecification.h>
 
 namespace model
 {
@@ -111,7 +115,12 @@ struct PolyPoint
         void addSphericalInclusionDensity(const SphericalInclusionDensitySpecification& spec);
         void addSphericalInclusionIndividual(const SphericalInclusionIndividualSpecification& spec);
         void addPlanarLoopIndividual(const PlanarLoopIndividualSpecification& spec);
+        void addHCPPrismaticLoopDensity(const HCPPrismaticLoopDensitySpecification& spec);
+        void addHCPPrismaticLoopIndividual(const HCPPrismaticLoopIndividualSpecification& spec);
+        void addALoopDensity(const aLoopDensitySpecification& spec);
+        void addALoopIndividual(const aLoopIndividualSpecification& spec);
 
+        
         size_t insertLoop(const VectorDimD& b,const VectorDimD& unitNormal,const VectorDimD& P0,const size_t& grainID,const DislocationLoopType& loopType);
         size_t insertLoopNode(const size_t& loopID,const VectorDimD& loopNodePos,const size_t& networkNodeID,const VectorDimD& loopNodeShift,const std::pair<short int,short int>& periodicEdgeIDs);
         std::vector<size_t> insertLoopLinks(const size_t& loopID,const std::vector<size_t>& loopNodeIDs);

@@ -57,7 +57,10 @@ namespace model
         std::cout<<"\n"<<blueBoldColor<< "runID="<<this->ddBase.simulationParameters.runID<<" (of "<<this->ddBase.simulationParameters.Nsteps<<")"
         /*                    */<< ", time="<<this->ddBase.simulationParameters.totalTime<<defaultColor<<std::endl;
         
-        this->solve();
+        for(int k=0;k<1;++k)
+        {
+            this->solve();
+        }
         this->ddBase.simulationParameters.dt=this->getDt();
                 
         if (!(this->ddBase.simulationParameters.runID%this->ddBase.simulationParameters.outputFrequency))

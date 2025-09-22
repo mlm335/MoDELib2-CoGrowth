@@ -29,11 +29,14 @@ namespace model
 template<int dim>
 struct ClusterDynamicsParameters
 {
-    static constexpr int mSize=4;     // e.g. Cv, Ci, C2i, C3i
+    static constexpr int mSize=3;     // e.g. Cv, Ci, C2i, C3i
     static constexpr int iSize=0;  // e.g. Nc, Na1, Na2, Na3, cv, ca1, ca2, ca3
 
     typedef Eigen::Matrix<double,dim,1> VectorDim;
     typedef Eigen::Matrix<double,dim,dim> MatrixDim;
+
+    // Solver Factor
+    const double lumpingFactor;
 
     // Materials parameters
     const double kB;
@@ -58,12 +61,13 @@ struct ClusterDynamicsParameters
 
     // First-order reaction
     const Eigen::Array<double,1,mSize> otherSinks;
+    const Eigen::Array<double,2,mSize> elasticBias;
 //    const Eigen::Array<double,1,iSize/2> dislocationSinks;
 //    const Eigen::Array<double,1,iSize> initloopSinks;
-    const std::map<std::pair<int,int>,double> reactionMap;
     const Eigen::Matrix<double,mSize,mSize> R1;
     const Eigen::Matrix<double,mSize,mSize> R1cd;
     // Second-order reaction
+    const std::map<std::pair<int,int>,double> reactionMap;
     const std::vector<Eigen::Matrix<double,mSize,mSize>> R2;
 
 

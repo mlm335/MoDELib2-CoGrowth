@@ -22,6 +22,12 @@ target_sources(${PROJECT_NAME} PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/SphericalInclusionDensitySpecification.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/SphericalInclusionIndividualSpecification.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/SphericalInclusionsGenerator.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/HCPPrismaticLoopDensitySpecification.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/HCPPrismaticLoopIndividualSpecification.cpp
+   	${CMAKE_CURRENT_SOURCE_DIR}/HCPPrismaticLoopGenerator.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/aLoopDensitySpecification.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/aLoopIndividualSpecification.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/aLoopGenerator.cpp
 #	${CMAKE_CURRENT_SOURCE_DIR}/PolyhedronInclusionsGenerator.cpp
 #	${CMAKE_CURRENT_SOURCE_DIR}/VTKGenerator.cpp
 			)

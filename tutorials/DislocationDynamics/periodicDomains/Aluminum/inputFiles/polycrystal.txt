@@ -1,0 +1,11 @@
+materialFile=../../../MaterialsLibrary/Al.txt;
+absoluteTemperature=470; # [K] simulation temperature
+meshFile=../../../MeshLibrary/unitCube24.msh;
+C2G1=1.0 0.0 0.0
+     0.0 1.0 0.0
+     0.0 0.0 1.0; # crystal rotation matrix 
+F=1500 0 0
+0 1500 0
+0 0 1500;
+X0=0.0 0.0 0.0; # mesh shift. Mesh nodes X are mapped to x=F*(X-X0)
+periodicFaceIDs=-1; # IDs of faces labelled as periodic

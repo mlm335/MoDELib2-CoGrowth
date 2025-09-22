@@ -23,6 +23,8 @@
 #include <StackingFaultTetrahedraGenerator.h>
 #include <FrankLoopsGenerator.h>
 #include <PlanarLoopGenerator.h>
+#include <HCPPrismaticLoopGenerator.h>
+#include <aLoopGenerator.h>
 #include <ClusterDynamicsParameters.h>
 
 namespace model
@@ -101,20 +103,41 @@ std::shared_ptr<PeriodicPlanePatch<3>> PolyPoint::periodicPlanePatch() const
         StackingFaultTetrahedraGenerator gen(spec,*this);
     }
 
-void MicrostructureGenerator::addSphericalInclusionDensity(const SphericalInclusionDensitySpecification& spec)
-{
-    SphericalInclusionsGenerator gen(spec,*this);
-}
+    void MicrostructureGenerator::addSphericalInclusionDensity(const SphericalInclusionDensitySpecification& spec)
+    {
+        SphericalInclusionsGenerator gen(spec,*this);
+    }
 
-void MicrostructureGenerator::addSphericalInclusionIndividual(const SphericalInclusionIndividualSpecification& spec)
-{
-    SphericalInclusionsGenerator gen(spec,*this);
-}
+    void MicrostructureGenerator::addSphericalInclusionIndividual(const SphericalInclusionIndividualSpecification& spec)
+    {
+        SphericalInclusionsGenerator gen(spec,*this);
+    }
 
-void MicrostructureGenerator::addPlanarLoopIndividual(const PlanarLoopIndividualSpecification& spec)
-{
-    PlanarLoopGenerator gen(spec,*this);
-}
+    void MicrostructureGenerator::addHCPPrismaticLoopDensity(const HCPPrismaticLoopDensitySpecification& spec)
+    {
+        HCPPrismaticLoopGenerator gen(spec,*this);
+    }
+
+    void MicrostructureGenerator::addHCPPrismaticLoopIndividual(const HCPPrismaticLoopIndividualSpecification& spec)
+    {
+        HCPPrismaticLoopGenerator gen(spec,*this);
+    }
+
+    void MicrostructureGenerator::addALoopDensity(const aLoopDensitySpecification& spec)
+    {
+        aLoopGenerator gen(spec,*this);
+    }
+
+    void MicrostructureGenerator::addALoopIndividual(const aLoopIndividualSpecification& spec)
+    {
+        aLoopGenerator gen(spec,*this);
+    }
+
+    void MicrostructureGenerator::addPlanarLoopIndividual(const PlanarLoopIndividualSpecification& spec)
+    {
+        PlanarLoopGenerator gen(spec,*this);
+    }
+
 
     void MicrostructureGenerator::readMicrostructureFile()
     {
@@ -235,19 +258,53 @@ void MicrostructureGenerator::addPlanarLoopIndividual(const PlanarLoopIndividual
                 }
 //                success=this->emplace(tag,new SphericalInclusionsGenerator(microstructureFileName)).second;
             }
-                    else if(type=="PlanarLoop")
-                    {
-                        if(style=="Individual" || style=="individual")
-                        {
-                            PlanarLoopIndividualSpecification spec(microstructureFileName);
-                            addPlanarLoopIndividual(spec);
-                        }
-                        else
-                        {
-                            throw std::runtime_error("Unkown style "+style+" for "+type);
-                        }
+            else if(type=="HCPPrismaticLoop")
+            {
+                if(style=="Density" || style=="density")
+                {
+                    HCPPrismaticLoopDensitySpecification spec(microstructureFileName);
+                    addHCPPrismaticLoopDensity(spec);
+                }
+                else if(style=="Individual" || style=="individual")
+                {
+                    HCPPrismaticLoopIndividualSpecification spec(microstructureFileName);
+                    addHCPPrismaticLoopIndividual(spec);
+                }
+                else
+                {
+                    throw std::runtime_error("Unkown style "+style+" for "+type);
+                }
+            }
+            else if(type=="aLoop")
+            {
+                if(style=="Density" || style=="density")
+                {
+                    aLoopDensitySpecification spec(microstructureFileName);
+                    addALoopDensity(spec);
+                }
+                else if(style=="Individual" || style=="individual")
+                {
+                    aLoopIndividualSpecification spec(microstructureFileName);
+                    addALoopIndividual(spec);
+                }
+                else
+                {
+                    throw std::runtime_error("Unkown style "+style+" for "+type);
+                }
+            }
+            else if(type=="PlanarLoop")
+            {
+                if(style=="Individual" || style=="individual")
+                {
+                    PlanarLoopIndividualSpecification spec(microstructureFileName);
+                    addPlanarLoopIndividual(spec);
+                }
+                else
+                {
+                    throw std::runtime_error("Unkown style "+style+" for "+type);
+                }
 //                        success=this->emplace(tag,new PlanarLoopGenerator(microstructureFileName)).second;
-                    }
+            }
             //        else if(microstructureType=="PolyhedronInclusions")
             //        {
             //            success=this->emplace(tag,new PolyhedronInclusionsGenerator(microstructureFileName)).second;

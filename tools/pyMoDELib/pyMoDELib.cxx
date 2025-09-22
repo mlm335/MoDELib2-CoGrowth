@@ -226,6 +226,8 @@ PYBIND11_MODULE(pyMoDELib,m)
         .def("addFrankLoopsIndividual", &MicrostructureGenerator::addFrankLoopsIndividual)
         .def("addStackingFaultTetrahedraDensity", &MicrostructureGenerator::addStackingFaultTetrahedraDensity)
         .def("addStackingFaultTetrahedraIndividual", &MicrostructureGenerator::addStackingFaultTetrahedraIndividual)
+        .def("addHCPPrismaticLoopDensity", &MicrostructureGenerator::addHCPPrismaticLoopDensity)
+        .def("addHCPPrismaticLoopIndividual", &MicrostructureGenerator::addHCPPrismaticLoopIndividual)
         .def("writeConfigFiles", &MicrostructureGenerator::writeConfigFiles)
     ;
         
@@ -371,6 +373,47 @@ PYBIND11_MODULE(pyMoDELib,m)
                         self.basePoints = val;
                     }
                 )
+    ;
+
+
+    py::class_<HCPPrismaticLoopDensitySpecification
+    /*      */>(m,"HCPPrismaticLoopDensitySpecification")
+        .def(py::init<>())
+        .def(py::init<const std::string&>())
+        .def_readwrite("targetIHCPLoopDensity", &HCPPrismaticLoopDensitySpecification::targetIHCPLoopDensity)
+        .def_readwrite("fractionBasalVacancy", &HCPPrismaticLoopDensitySpecification::fractionBasalVacancy)
+        .def_readwrite("fractionPrismaticInterstitial", &HCPPrismaticLoopDensitySpecification::fractionPrismaticInterstitial)
+        .def_readwrite("fractionPrismaticVacancy", &HCPPrismaticLoopDensitySpecification::fractionPrismaticVacancy)
+        .def_readwrite("PrismaticInterstitialLoopSizeMean", &HCPPrismaticLoopDensitySpecification::PrismaticInterstitialLoopSizeMean)
+        .def_readwrite("PrismaticInterstitialLoopSizeStd", &HCPPrismaticLoopDensitySpecification::PrismaticInterstitialLoopSizeStd)
+        .def_readwrite("PrismaticVacancyLoopSizeMean", &HCPPrismaticLoopDensitySpecification::PrismaticVacancyLoopSizeMean)
+        .def_readwrite("PrismaticVacancyLoopSizeStd", &HCPPrismaticLoopDensitySpecification::PrismaticVacancyLoopSizeStd)
+        .def_readwrite("BasalVacancyLoopSizeMean", &HCPPrismaticLoopDensitySpecification::BasalVacancyLoopSizeMean)
+        .def_readwrite("BasalVacancyLoopSizeStd", &HCPPrismaticLoopDensitySpecification::BasalVacancyLoopSizeStd)
+        .def_readwrite("BasalInterstitialLoopSizeMean", &HCPPrismaticLoopDensitySpecification::BasalInterstitialLoopSizeMean)
+        .def_readwrite("BasalInterstitialLoopSizeStd", &HCPPrismaticLoopDensitySpecification::BasalInterstitialLoopSizeStd)
+        .def_readwrite("IHCPLoopsNumberOfSides", &HCPPrismaticLoopDensitySpecification::IHCPLoopsNumberOfSides)
+    ;
+
+
+    py::class_<HCPPrismaticLoopIndividualSpecification
+    /*      */>(m,"HCPPrismaticLoopIndividualSpecification")
+        .def(py::init<>())
+        .def(py::init<const std::string&>())
+        .def_readwrite("planeIDs", &HCPPrismaticLoopIndividualSpecification::planeIDs)
+        .def_readwrite("loopRadii", &HCPPrismaticLoopIndividualSpecification::loopRadii)
+        .def_readwrite("loopSides", &HCPPrismaticLoopIndividualSpecification::loopSides)
+        .def_property( "loopCenters",
+                    [](const HCPPrismaticLoopIndividualSpecification& self )
+                    {// Getter
+                        return self.loopCenters;
+                    },
+                    []( HCPPrismaticLoopIndividualSpecification& self, const Eigen::Ref<const Eigen::Matrix<double,Eigen::Dynamic,3>>& val )
+                    {// Setter
+                        self.loopCenters = val;
+                    }
+                )
+        .def_readwrite("isVacancyLoop", &HCPPrismaticLoopIndividualSpecification::isVacancyLoop)
     ;
     
 }

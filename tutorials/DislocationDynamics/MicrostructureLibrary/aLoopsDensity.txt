@@ -1,0 +1,9 @@
+type=aLoop;
+style=Density;
+slipSystemIDs=6 8 10 6 8 10;
+targetDensity=1e19 1e19 1e19 1e19 1e19 1e19;
+loopRadiusMean=10e-9 10e-9 10e-9 10e-9 10e-9 10e-9;
+loopRadiusStd=0 0 0 0 0 0;
+numberOfSides=16 16 16 16 16 16;
+areVacancyLoops=1 1 1 0 0 0;
+ellipticityFactor=1.0 1.0 1.0 1.0 1.0 1.0;

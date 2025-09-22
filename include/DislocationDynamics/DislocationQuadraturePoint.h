@@ -47,6 +47,9 @@ namespace model
         typedef Eigen::Matrix<double,Ncoeff,Ncoeff> MatrixNcoeff;
         typedef Eigen::Matrix<double,Ncoeff,dim> MatrixNcoeffDim;
         typedef DislocationSegment<dim,corder> LinkType;
+
+        // typedef   QuadratureDynamic<1,UniformOpen,2,200> QuadratureDynamicType;
+        // typedef QuadPowDynamic<pOrder,UniformOpen,2,200> QuadPowDynamicType;
         typedef   QuadratureDynamic<1,UniformOpen,1,2,3,4,5,6,7,8,16,32,64,128,256,512,1024> QuadratureDynamicType;
         typedef QuadPowDynamic<pOrder,UniformOpen,1,2,3,4,5,6,7,8,16,32,64,128,256,512,1024> QuadPowDynamicType;
 

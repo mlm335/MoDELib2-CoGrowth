@@ -1,7 +1,12 @@
-/* This file is part of MoDELib, the Mechanics Of Defects Evolution Library.
+/* This file is part of MODEL, the Mechanics Of Defect Evolution Library.
  *
+ * Copyright (C) 2011 by Giacomo Po       <gpo@ucla.edu>.
+ * Copyright (C) 2011 by Benjamin Ramirez <ramirezbrf@gmail.com>.
+ * Copyright (C) 2011 by Tamer Crsoby     <tamercrosby@gmail.com>,
+ * Copyright (C) 2011 by Can Erel         <canerel55@gmail.com>,
+ * Copyright (C) 2011 by Mamdouh Mohamed  <msm07d@fsu.edu>
  *
- * MoDELib is distributed without any warranty under the
+ * model is distributed without any warranty under the
  * GNU General Public License (GPL) v2 <http://www.gnu.org/licenses/>.
  */
 
@@ -704,7 +709,21 @@ typename DislocationSegment<dim, corder>::VectorDim DislocationSegment<dim, cord
             Eigen::Array<double,mSize,1> c(Eigen::Array<double,mSize,1>::Zero());
             const double bxtSource(bCt.dot(this->source->climbDirection()));
             const double bxtSink  (bCt.dot(this->sink->climbDirection()));
-
+            
+            Eigen::Array<double,mSize,1> bias(Eigen::Array<double,mSize,1>::Ones());
+            if(this->loopLinks().size()==1)
+            {
+                const auto loop((*this->loopLinks().begin())->loop);
+                if(loop->burgers().dot(loop->rightHandedUnitNormal())>FLT_EPSILON)
+                {// vacancy loop
+                    bias=icp.elasticBias.row(0);
+                }
+                else if(loop->burgers().dot(loop->rightHandedUnitNormal())<-FLT_EPSILON)
+                {
+                    bias=icp.elasticBias.row(1);
+                }
+            }
+            
             for(const auto& shift : this->network().ddBase.periodicShifts)
             {
                 for(size_t k=0; k<mSize; k++)
@@ -712,6 +731,14 @@ typename DislocationSegment<dim, corder>::VectorDim DislocationSegment<dim, cord
                     a(k) = this->chord().dot( Dinv[k]*this->chord() );
                     b(k) =-2.0*(x+shift-this->source->get_P()).dot( Dinv[k]*this->chord()  );
                     c(k) = (x+shift-this->source->get_P()).dot( Dinv[k]*(x+shift-this->source->get_P()) )+ DislocationFieldBase<dim>::a2/pow(Ddet(k),1.0/3.0);
+//                    if(this->BurgersNorm<1.0)
+//                    {//Basal Loop
+//                        bias(k) = icp.elasticBias(0,k);
+//                    }
+//                    else
+//                    {//Prism Loop
+//                        bias(k) = icp.elasticBias(1,k);
+//                    }
                 }
                 const Eigen::Array<double,mSize,1> ba(b/a);
                 const Eigen::Array<double,mSize,1> ca(c/a);
@@ -720,8 +747,8 @@ typename DislocationSegment<dim, corder>::VectorDim DislocationSegment<dim, cord
                 const Eigen::Array<double,mSize,1> logTerm(log((2.0*sqbca+2.0+ba)/(2.0*sqca+ba)));
                 const Eigen::Array<double,mSize,1> I0((1.0+0.5*ba)*logTerm-sqbca+sqca);
                 const Eigen::Array<double,mSize,1> I1(     -0.5*ba*logTerm+sqbca-sqca);
-                M.col(0)+=bxtSource*this->chordLength()/(4.0*M_PI)*(I0/sqrt(a*Ddet)).matrix();
-                M.col(1)+=bxtSink*  this->chordLength()/(4.0*M_PI)*(I1/sqrt(a*Ddet)).matrix();
+                M.col(0)+=bxtSource*this->chordLength()/(4.0*M_PI)*(I0/bias/sqrt(a*Ddet)).matrix();
+                M.col(1)+=bxtSink*  this->chordLength()/(4.0*M_PI)*(I1/bias/sqrt(a*Ddet)).matrix();
             }
         }
         return M;

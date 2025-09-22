@@ -1,6 +1,6 @@
 type= ShearLoop;
 style=individual;
-slipSystemIDs=0;
-loopRadii_SI=27.0e-8; [m] loop radii
-loopSides=10; [-] number of side of loop polygon
-loopCenters=200 0 0;
+slipSystemIDs=1;
+loopRadii_SI=10.0e-9; [m] loop radii
+loopSides=28; [-] number of side of loop polygon
+loopCenters=100 50 85;
